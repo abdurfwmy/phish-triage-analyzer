@@ -1,0 +1,30 @@
+Return-Path: <noreply@secure-combank-verify.com>
+Received: from secure-combank-verify.com (unknown [45.134.26.9]) by mx.example.lk; Tue, 02 Dec 2026 11:02:12 +0530
+Authentication-Results: mx.example.lk; spf=softfail smtp.mailfrom=secure-combank-verify.com; dkim=fail; dmarc=fail
+From: "Commercial Bank Online" <alerts@secure-combank-verify.com>
+Reply-To: <support@mail-recovery.top>
+To: <j.perera@example.lk>
+Subject: Your account has been locked - verify immediately
+Date: Tue, 02 Dec 2026 11:02:10 +0530
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="b1"
+
+--b1
+Content-Type: text/plain; charset="utf-8"
+
+Dear Customer,
+
+We detected unusual activity and your account has been locked. You must verify
+your identity immediately by opening the attached secure form, or visit
+http://185.220.101.47/combank-login to unlock your account.
+
+Failure to act within 24 hours will result in permanent suspension of your account.
+
+Commercial Bank Online Security
+--b1
+Content-Type: text/html; name="Account-Verification.html"
+Content-Disposition: attachment; filename="Account-Verification.html"
+Content-Transfer-Encoding: 7bit
+
+<html><body><form>Please enter your account number and PIN to verify.</form></body></html>
+--b1--

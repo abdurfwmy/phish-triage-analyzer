@@ -1,0 +1,59 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Phishing Triage Report</title>
+<style>
+ body{font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#0f1419;color:#e6e6e6;margin:0;padding:24px}
+ h1{font-size:20px;margin:0 0 16px}
+ .card{background:#161b22;border:1px solid #27313c;border-radius:8px;padding:14px 16px;margin-bottom:12px}
+ .top{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+ .verdict{color:#fff;font-weight:700;border-radius:4px;padding:2px 10px;font-size:12px;letter-spacing:.4px}
+ .score{color:#8b98a5;font-size:12px} .action{color:#c9d1d9;font-size:12px;margin-left:auto}
+ .subj{font-size:15px;font-weight:600;margin:2px 0}
+ .meta{color:#8b98a5;font-size:12px;margin-bottom:8px}
+ table.findings{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:8px}
+ table.findings th{text-align:left;color:#8b98a5;font-weight:600;border-bottom:1px solid #27313c;padding:3px 6px}
+ table.findings td{padding:3px 6px;border-bottom:1px solid #1c232c;vertical-align:top}
+ td.sev{font-weight:700;white-space:nowrap} td.cat{color:#8b98a5} td.pts{color:#8b98a5;text-align:right}
+ td.none{color:#3f8f3f}
+ .iocs{font-size:12px;color:#aab4bf;word-break:break-all}
+</style></head><body>
+ <h1>Phishing Triage Report &middot; 3 email(s)</h1>
+ 
+    <div class="card">
+      <div class="top">
+        <span class="verdict" style="background:#3f8f3f">LIKELY SAFE</span>
+        <span class="score">risk 0</span>
+        <span class="action">Deliver</span>
+      </div>
+      <div class="subj">Your weekly tech digest - 5 reads for the weekend</div>
+      <div class="meta">From: TechWeekly &lt;newsletter@techweekly.com&gt;
+        &nbsp;·&nbsp; Reply-To: —
+        &nbsp;·&nbsp; Attachments: 0</div>
+      <table class="findings"><tr><th>Severity</th><th>Type</th><th>Finding</th><th>Pts</th></tr><tr><td colspan='4' class='none'>No phishing indicators found.</td></tr></table>
+      <div class="iocs"><b>IOC domains:</b> techweekly.com</div>
+    </div>
+    <div class="card">
+      <div class="top">
+        <span class="verdict" style="background:#b00020">MALICIOUS</span>
+        <span class="score">risk 153</span>
+        <span class="action">Block sender &amp; quarantine; submit IOCs to blocklist</span>
+      </div>
+      <div class="subj">Your account has been locked - verify immediately</div>
+      <div class="meta">From: Commercial Bank Online &lt;alerts@secure-combank-verify.com&gt;
+        &nbsp;·&nbsp; Reply-To: support@mail-recovery.top
+        &nbsp;·&nbsp; Attachments: 1</div>
+      <table class="findings"><tr><th>Severity</th><th>Type</th><th>Finding</th><th>Pts</th></tr><tr><td class='sev' style='color:#b00020'>HIGH</td><td class='cat'>sender</td><td>Display name impersonates Commercial Bank but sends from unrelated domain &#x27;secure-combank-verify.com&#x27;</td><td class='pts'>+24</td></tr><tr><td class='sev' style='color:#b00020'>HIGH</td><td class='cat'>url</td><td>URL uses a raw IP address: http://185.220.101.47/combank-login</td><td class='pts'>+22</td></tr><tr><td class='sev' style='color:#b00020'>HIGH</td><td class='cat'>auth</td><td>DMARC fail — message fails domain alignment policy</td><td class='pts'>+20</td></tr><tr><td class='sev' style='color:#b00020'>HIGH</td><td class='cat'>content</td><td>Credential/payment request: unlock your account</td><td class='pts'>+16</td></tr><tr><td class='sev' style='color:#d9730d'>MEDIUM</td><td class='cat'>attachment</td><td>HTML attachment (credential-harvest risk): Account-Verification.html</td><td class='pts'>+18</td></tr><tr><td class='sev' style='color:#d9730d'>MEDIUM</td><td class='cat'>auth</td><td>DKIM fail — message signature missing or invalid</td><td class='pts'>+12</td></tr><tr><td class='sev' style='color:#d9730d'>MEDIUM</td><td class='cat'>auth</td><td>SPF softfail — sender not authorised for the domain</td><td class='pts'>+10</td></tr><tr><td class='sev' style='color:#d9730d'>MEDIUM</td><td class='cat'>auth</td><td>Reply-To domain (mail-recovery.top) differs from From domain (secure-combank-verify.com)</td><td class='pts'>+10</td></tr><tr><td class='sev' style='color:#d9730d'>MEDIUM</td><td class='cat'>content</td><td>Urgency / pressure language: account has been locked, failure to, immediately, within 24 hours</td><td class='pts'>+10</td></tr><tr><td class='sev' style='color:#b59a00'>LOW</td><td class='cat'>url</td><td>Credential-themed URL path: http://185.220.101.47/combank-login</td><td class='pts'>+6</td></tr><tr><td class='sev' style='color:#b59a00'>LOW</td><td class='cat'>content</td><td>Generic greeting (&#x27;dear customer&#x27;)</td><td class='pts'>+5</td></tr></table>
+      <div class="iocs"><b>IOC domains:</b> 185.220.101.47, secure-combank-verify.com</div>
+    </div>
+    <div class="card">
+      <div class="top">
+        <span class="verdict" style="background:#b00020">MALICIOUS</span>
+        <span class="score">risk 149</span>
+        <span class="action">Block sender &amp; quarantine; submit IOCs to blocklist</span>
+      </div>
+      <div class="subj">Action Required: Your Microsoft 365 password expires in 24 hours</div>
+      <div class="meta">From: Microsoft 365 Security &lt;security@0ffice365-support.com&gt;
+        &nbsp;·&nbsp; Reply-To: no-reply@0ffice365-support.com
+        &nbsp;·&nbsp; Attachments: 0</div>
+      <table class="findings"><tr><th>Severity</th><th>Type</th><th>Finding</th><th>Pts</th></tr><tr><td class='sev' style='color:#b00020'>HIGH</td><td class='cat'>sender</td><td>Display name impersonates Microsoft but sends from unrelated domain &#x27;0ffice365-support.com&#x27;</td><td class='pts'>+24</td></tr><tr><td class='sev' style='color:#b00020'>HIGH</td><td class='cat'>url</td><td>Link text shows &#x27;login.microsoftonline.com&#x27; but points to &#x27;0ffice365-support.com&#x27;</td><td class='pts'>+24</td></tr><tr><td class='sev' style='color:#b00020'>HIGH</td><td class='cat'>auth</td><td>SPF fail — sender not authorised for the domain</td><td class='pts'>+20</td></tr><tr><td class='sev' style='color:#b00020'>HIGH</td><td class='cat'>auth</td><td>DMARC fail — message fails domain alignment policy</td><td class='pts'>+20</td></tr><tr><td class='sev' style='color:#b00020'>HIGH</td><td class='cat'>content</td><td>Credential/payment request: verify your account</td><td class='pts'>+16</td></tr><tr><td class='sev' style='color:#d9730d'>MEDIUM</td><td class='cat'>auth</td><td>DKIM none — message signature missing or invalid</td><td class='pts'>+12</td></tr><tr><td class='sev' style='color:#d9730d'>MEDIUM</td><td class='cat'>auth</td><td>Return-Path domain (mailer-xyz.top) differs from From domain (0ffice365-support.com)</td><td class='pts'>+12</td></tr><tr><td class='sev' style='color:#d9730d'>MEDIUM</td><td class='cat'>content</td><td>Urgency / pressure language: act now, expire, failure to, immediately</td><td class='pts'>+10</td></tr><tr><td class='sev' style='color:#b59a00'>LOW</td><td class='cat'>url</td><td>Credential-themed URL path: http://0ffice365-support.com/verify/login</td><td class='pts'>+6</td></tr><tr><td class='sev' style='color:#b59a00'>LOW</td><td class='cat'>content</td><td>Generic greeting (&#x27;dear customer&#x27;)</td><td class='pts'>+5</td></tr></table>
+      <div class="iocs"><b>IOC domains:</b> 0ffice365-support.com, login.microsoftonline.com</div>
+    </div>
+</body></html>

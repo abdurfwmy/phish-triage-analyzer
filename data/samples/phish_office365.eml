@@ -1,0 +1,19 @@
+Return-Path: <bounce@mailer-xyz.top>
+Received: from mailer-xyz.top (unknown [185.199.52.14]) by mx.example.lk; Mon, 01 Dec 2026 09:14:22 +0530
+Authentication-Results: mx.example.lk; spf=fail smtp.mailfrom=0ffice365-support.com; dkim=none; dmarc=fail (p=reject)
+From: "Microsoft 365 Security" <security@0ffice365-support.com>
+Reply-To: <no-reply@0ffice365-support.com>
+To: <n.silva@example.lk>
+Subject: Action Required: Your Microsoft 365 password expires in 24 hours
+Date: Mon, 01 Dec 2026 09:14:20 +0530
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Dear Customer,</p>
+<p>Our records show that your Microsoft 365 password will <b>expire within 24 hours</b>.
+To keep your mailbox active you must verify your account immediately.</p>
+<p><a href="http://0ffice365-support.com/verify/login">https://login.microsoftonline.com</a></p>
+<p>Failure to act now will result in your account being suspended.</p>
+<p>Microsoft 365 Security Team</p>
+</body></html>

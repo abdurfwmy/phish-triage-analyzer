@@ -1,0 +1,16 @@
+Return-Path: <newsletter@techweekly.com>
+Received: from mail.techweekly.com (mail.techweekly.com [198.51.100.9]) by mx.example.lk; Fri, 28 Nov 2026 08:00:02 +0530
+Authentication-Results: mx.example.lk; spf=pass smtp.mailfrom=techweekly.com; dkim=pass header.d=techweekly.com; dmarc=pass
+From: "TechWeekly" <newsletter@techweekly.com>
+To: <abdur@example.lk>
+Subject: Your weekly tech digest - 5 reads for the weekend
+Date: Fri, 28 Nov 2026 08:00:00 +0530
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Hi Abdurrahman,</p>
+<p>Here are this week's top stories in technology, hand-picked for you.</p>
+<p><a href="https://techweekly.com/articles/ai-in-2026">Read: Where AI is heading in 2026</a></p>
+<p>Thanks for subscribing. <a href="https://techweekly.com/unsubscribe">Unsubscribe</a> any time.</p>
+</body></html>
